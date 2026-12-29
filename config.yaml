@@ -1,0 +1,11 @@
+input:
+  type: netflow
+  listen: ":2055"
+pipeline:
+  window: 5m
+  workers: 4
+output:
+  - type: syslog
+    target: "10.0.0.1:514"
+license:
+  token: "<JWT>"

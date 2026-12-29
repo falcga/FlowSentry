@@ -1,0 +1,44 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-obfuscated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Install garble
+        run: go install mvdan.cc/garble@v0.12.1
+
+      - name: Inject private-math module
+        env:
+          PRIVATE_MATH_REPO: ${{ secrets.PRIVATE_MATH_REPO }}
+          PRIVATE_MATH_TOKEN: ${{ secrets.PRIVATE_MATH_TOKEN }}
+        run: ./scripts/inject_private_math.sh
+
+      - name: Build with garble
+        run: |
+          mkdir -p bin
+          garble -literals -tiny build -trimpath \
+            -ldflags="-s -w -X main.version=${GITHUB_REF_NAME#v}" \
+            -o bin/flowsentry ./cmd/flowsentry
+
+      - name: Verify obfuscation
+        run: ./scripts/verify_obfuscation.sh bin/flowsentry
+
+      - name: Unit tests
+        run: go test ./...
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flowsentry-obfuscated
+          path: bin/flowsentry

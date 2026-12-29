@@ -1,0 +1,59 @@
+site_name: FlowSentry
+site_description: NDR без DPI — обнаружение Reverse Shell и C2-маяков по метаданным сетевых потоков
+docs_dir: docs
+theme:
+  name: material
+  language: ru
+  features:
+    - navigation.sections
+    - content.code.copy
+nav:
+  - Обзор: index.md
+  - Архитектура: architecture.md
+  - Конфигурация: configuration.md
+  - Лицензирование: licensing.md
+  - Входы:
+      - NetFlow: inputs/netflow.md
+  - Математическое ядро:
+      - Jitter Ratio: math/jitter.md
+      - Byte Asymmetry: math/asymmetry.md
+      - FFT и σ размера: math/fft.md
+  - Детекторы:
+      - Interactive Shell: detectors/interactive_shell.md
+      - C2 Beacon: detectors/c2_beacon.md
+      - Threat Scoring: detectors/scoring.md
+  - Экспорт:
+      - Формат алерта: alert-format.md
+      - Syslog CEF: integrations/syslog.md
+      - SIEM и Webhook: integrations/siem.md
+  - Разработчику:
+      - Конвейер: developer/pipeline.md
+  - Исследование:
+      - Пакетный расчёт метрик: analysis.md
+  - Энтерпрайз:
+      - Защищённая сборка: enterprise/build-process.md
+  - Релизы:
+      - v0.1.0: releases/v0.1.0.md
+      - v0.2.0: releases/v0.2.0.md
+      - v0.3.0: releases/v0.3.0.md
+      - v0.4.0: releases/v0.4.0.md
+      - v1.0.0: releases/v1.0.0.md
+      - v1.1.0: releases/v1.1.0.md
+      - v1.2.0: releases/v1.2.0.md
+      - v2.0.0: releases/v2.0.0.md
+      - v2.1.0: releases/v2.1.0.md
+      - v2.2.0: releases/v2.2.0.md
+      - v3.0.0: releases/v3.0.0.md
+      - v3.1.0: releases/v3.1.0.md
+      - v3.2.0: releases/v3.2.0.md
+      - v4.0.0: releases/v4.0.0.md
+      - v4.1.0: releases/v4.1.0.md
+      - v4.2.0: releases/v4.2.0.md
+      - v5.0.0: releases/v5.0.0.md
+      - v5.1.0: releases/v5.1.0.md
+      - v5.2.0: releases/v5.2.0.md
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true

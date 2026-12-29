@@ -1,0 +1,8 @@
+.git
+.gitignore
+bin/
+coverage.out
+docs/site
+.venv
+__pycache__
+*.md
